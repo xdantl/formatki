@@ -1,0 +1,2073 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pako Lorente – Etykiety GoDEX GE300 | Artur Bandos</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode/dist/JsBarcode.all.min.js"></script>
+
+<style>
+:root {
+    --bg-canvas: #eef1f5;
+    --surface: #ffffff;
+    --surface-subtle: #f8fafc;
+    --ink-primary: #0f172a;
+    --ink-secondary: #475569;
+    --ink-muted: #64748b;
+    --brand-navy: #0f1c2e;
+    --brand-navy-hover: #1a2f4b;
+    --brand-gold: #b89456;
+    --brand-gold-soft: rgba(184, 148, 86, 0.14);
+    --border: #e2e8f0;
+    --danger: #b91c1c;
+    --danger-hover: #991b1b;
+    --success-bg: #ecfdf5;
+    --success-text: #065f46;
+    --warn-bg: #fffbeb;
+    --warn-text: #92400e;
+    --error-bg: #fef2f2;
+    --error-text: #991b1b;
+    --radius-lg: 16px;
+    --radius-md: 10px;
+    --shadow-card: 0 10px 30px -10px rgba(15, 28, 46, 0.08), 0 1px 3px rgba(15, 28, 46, 0.04);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 28px 20px 48px;
+    background:
+        radial-gradient(circle at top right, rgba(184, 148, 86, 0.10), transparent 42%),
+        radial-gradient(circle at top left, rgba(15, 28, 46, 0.06), transparent 45%),
+        var(--bg-canvas);
+    font-family: 'Inter', Arial, sans-serif;
+    color: var(--ink-primary);
+    line-height: 1.5;
+}
+
+main {
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+.brand-header {
+    background: linear-gradient(135deg, #0b1320 0%, var(--brand-navy) 60%, #1b314e 100%);
+    color: #ffffff;
+    padding: 26px 32px;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 16px 36px -12px rgba(11, 19, 32, 0.35);
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    border: 1px solid rgba(184, 148, 86, 0.28);
+}
+
+.brand-kicker {
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brand-gold);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.brand-title {
+    margin: 0;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+}
+
+.brand-subtitle {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+.brand-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.badge-printer {
+    background: var(--brand-gold-soft);
+    color: #f3dfb8;
+    border: 1px solid rgba(184, 148, 86, 0.45);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+}
+
+.author-tag {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.author-tag strong {
+    color: #e2e8f0;
+    font-weight: 600;
+}
+
+/* NAWIGACJA STRON / ZAKŁADEK */
+.page-nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+    background: var(--surface);
+    padding: 8px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+    flex-wrap: wrap;
+}
+
+.page-tab {
+    flex: 1;
+    min-width: 210px;
+    background: transparent;
+    color: var(--ink-secondary);
+    padding: 12px 18px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.page-tab:hover:not(:disabled) {
+    background: var(--surface-subtle);
+    color: var(--ink-primary);
+}
+
+.page-tab.is-active {
+    background: var(--brand-navy);
+    color: #ffffff;
+    box-shadow: 0 6px 16px -6px rgba(15, 28, 46, 0.45);
+}
+
+.page-tab.is-active .tab-pill {
+    background: var(--brand-gold);
+    color: #0b1320;
+}
+
+.tab-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: var(--ink-secondary);
+}
+
+.workspace-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 22px;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .workspace-grid {
+        grid-template-columns: 1fr;
+    }
+    .brand-meta {
+        align-items: flex-start;
+    }
+}
+
+.left-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.panel {
+    background: var(--surface);
+    padding: 24px 26px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border);
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.panel h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--brand-navy);
+    color: var(--brand-gold);
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.db-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+input[type="file"] {
+    flex: 1;
+    min-width: 220px;
+    padding: 9px 12px;
+    background: var(--surface-subtle);
+    border: 1px dashed #94a3b8;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    color: var(--ink-secondary);
+    cursor: pointer;
+}
+
+select, input[type="number"], input[type="text"], input:not([type]) {
+    padding: 11px 14px;
+    font-size: 15px;
+    border-radius: var(--radius-md);
+    border: 1px solid #cbd5e1;
+    background: var(--surface);
+    color: var(--ink-primary);
+    font-family: inherit;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+select:focus, input:focus {
+    outline: none;
+    border-color: var(--brand-navy);
+    box-shadow: 0 0 0 3px rgba(15, 28, 46, 0.12);
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--brand-navy);
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+button {
+    padding: 11px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    background: var(--brand-navy);
+    color: #ffffff;
+    cursor: pointer;
+    border: 1px solid transparent;
+    font-family: inherit;
+    transition: background-color 0.15s ease, transform 0.08s ease, opacity 0.15s ease;
+}
+
+button:hover:not(:disabled) {
+    background: var(--brand-navy-hover);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+button.gold {
+    background: linear-gradient(135deg, #c29d5e 0%, #a58042 100%);
+    color: #0b1320;
+}
+
+button.gold:hover:not(:disabled) {
+    filter: brightness(1.05);
+}
+
+button.secondary {
+    background: #f1f5f9;
+    color: var(--ink-secondary);
+    border-color: #cbd5e1;
+}
+
+button.secondary:hover:not(:disabled) {
+    background: #e2e8f0;
+    color: var(--ink-primary);
+}
+
+button.danger {
+    background: var(--danger);
+    padding: 7px 12px;
+    font-size: 13px;
+}
+
+button.danger:hover:not(:disabled) {
+    background: var(--danger-hover);
+}
+
+.controls-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.field-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+}
+
+.scan-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+}
+
+#scan {
+    width: 100%;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 15px 18px;
+    background: var(--surface-subtle);
+    border: 2px solid #cbd5e1;
+}
+
+#scan:focus {
+    background: #ffffff;
+    border-color: var(--brand-gold);
+    box-shadow: 0 0 0 4px var(--brand-gold-soft);
+}
+
+#customTextInput {
+    width: 100%;
+    font-size: 20px;
+    font-weight: 600;
+    padding: 14px 16px;
+    background: var(--surface-subtle);
+    border: 2px solid #cbd5e1;
+}
+
+#customTextInput:focus {
+    background: #ffffff;
+    border-color: var(--brand-gold);
+    box-shadow: 0 0 0 4px var(--brand-gold-soft);
+}
+
+.range-box {
+    margin-top: 18px;
+    padding: 16px 18px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.range-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    cursor: pointer;
+    user-select: none;
+}
+
+.range-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.range-preview-info {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--ink-secondary);
+    font-weight: 500;
+}
+
+.text-mode-actions {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+.text-mode-actions .field-group {
+    width: 130px;
+}
+
+.status-box {
+    margin-top: 14px;
+    padding: 11px 14px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    font-weight: 600;
+    background: var(--surface-subtle);
+    color: var(--ink-secondary);
+    border: 1px solid var(--border);
+}
+
+.status-box.is-ready {
+    background: var(--success-bg);
+    color: var(--success-text);
+    border-color: #a7f3d0;
+}
+
+.status-box.is-warn {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    border-color: #fde68a;
+}
+
+.status-box.is-error {
+    background: var(--error-bg);
+    color: var(--error-text);
+    border-color: #fecaca;
+}
+
+#dbStatus {
+    margin-top: 12px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-secondary);
+}
+
+.batch-summary {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    padding: 5px 11px;
+    border-radius: 999px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th {
+    background: var(--surface-subtle);
+    color: var(--ink-muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+th.col-check, td.col-check {
+    width: 44px;
+    text-align: center;
+}
+
+td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    text-align: left;
+    transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+tbody tr {
+    cursor: pointer;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+tbody tr.is-unchecked {
+    opacity: 0.48;
+    background: #fcfcfd;
+}
+
+tbody tr.is-unchecked td:not(.col-check) {
+    text-decoration: line-through;
+    text-decoration-color: #94a3b8;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+td input[type="number"] {
+    width: 78px;
+    padding: 7px 10px;
+    font-size: 14px;
+}
+
+.batch-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+
+.hidden { display: none; }
+
+.preview-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.preview-panel .panel-header {
+    width: 100%;
+}
+
+.preview-stage {
+    width: 100%;
+    padding: 22px 16px;
+    background: repeating-linear-gradient(
+        -45deg,
+        #f8fafc,
+        #f8fafc 10px,
+        #f1f5f9 10px,
+        #f1f5f9 20px
+    );
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.label {
+    width: 50mm;
+    height: 75mm;
+    background: #ffffff;
+    color: #000000;
+    box-shadow: 0 12px 24px -8px rgba(15, 28, 46, 0.18);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+/* SZABLON TEKSTOWY (obrócony o 90 stopni w prawo: kod kreskowy + napis 2x większy pod nim) */
+.label.template-text {
+    border: 1px dashed #64748b;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+}
+
+.text-rot-90 {
+    width: 72mm;
+    height: 47mm;
+    padding: 1.5mm 2.5mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 2mm;
+    transform: rotate(90deg);
+    transform-origin: center center;
+    flex-shrink: 0;
+}
+
+.text-label-barcode {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+}
+
+.text-label-barcode svg {
+    height: 11.5mm;
+    width: auto;
+    max-width: 64mm;
+    display: block;
+}
+
+.text-label-caption {
+    width: 100%;
+    font-size: 26pt;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.5px;
+    color: #000000;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+}
+
+/* SZABLON FR3 (50mm x 75mm) */
+.label.template-fr3 {
+    border: 1px dashed #64748b;
+    padding: 3mm 2.5mm 2.5mm 1.5mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.label.template-fr3 .label-top {
+    display: flex;
+    flex: 1;
+    width: 100%;
+}
+
+.label.template-fr3 .barcode-col {
+    width: 15mm;
+    height: 56mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.label.template-fr3 .barcode-rotated {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: rotate(90deg);
+    transform-origin: center center;
+}
+
+.label.template-fr3 .barcode-rotated svg {
+    height: 11mm;
+    width: auto;
+    max-width: 52mm;
+    display: block;
+}
+
+.label.template-fr3 .barcode-text {
+    font-size: 9pt;
+    letter-spacing: 0.5px;
+    margin-top: 1px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.label.template-fr3 .info-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-left: 1.5mm;
+    padding-top: 1.5mm;
+}
+
+.label.template-fr3 .caption {
+    font-size: 11pt;
+    text-align: center;
+    font-weight: normal;
+    line-height: 1.1;
+}
+
+.label.template-fr3 .size-val {
+    font-size: 17pt;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 2.5mm;
+    margin-bottom: 6mm;
+    line-height: 1.1;
+}
+
+.label.template-fr3 .price-block {
+    margin-top: 3mm;
+    padding-left: 1.5mm;
+}
+
+.label.template-fr3 .price-row {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: 2.5mm;
+    line-height: 1.1;
+}
+
+.label.template-fr3 .currency {
+    font-size: 13pt;
+    font-weight: bold;
+    width: 12.5mm;
+    display: inline-block;
+}
+
+.label.template-fr3 .amount {
+    font-size: 12.5pt;
+    font-weight: normal;
+}
+
+.label.template-fr3 .label-bottom {
+    text-align: center;
+    font-size: 11.5pt;
+    line-height: 1.1;
+    padding-bottom: 1mm;
+    white-space: nowrap;
+}
+
+/* SZABLON PASKI (3 naklejki pod sobą) */
+.label.template-belts {
+    border: 1px solid #334155;
+    border-radius: 3mm;
+    padding: 1.5mm 2.5mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.belt-sticker {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6mm 0;
+}
+
+.belt-divider {
+    border: none;
+    border-top: 1px dashed #111111;
+    margin: 0.8mm 0;
+    width: 100%;
+}
+
+.belt-brand {
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1;
+    text-align: center;
+}
+
+.belt-barcode-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.belt-barcode-wrap svg {
+    height: 7.2mm;
+    width: auto;
+    max-width: 44mm;
+    display: block;
+}
+
+.belt-code-sub {
+    font-size: 6pt;
+    letter-spacing: 0.4px;
+    line-height: 1.05;
+    margin-top: 0.4mm;
+    white-space: nowrap;
+}
+
+.belt-index {
+    font-size: 8.2pt;
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: 0.2px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.belt-prices {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 7.5pt;
+    line-height: 1.05;
+    padding: 0 0.5mm;
+}
+
+.belt-prices span {
+    white-space: nowrap;
+}
+
+/* SZABLON PRODUKT (obrócony o 90 stopni w prawo w obrębie 50mm x 75mm) */
+.label.template-product {
+    border: 1px solid #000000;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+}
+
+.product-rot-90 {
+    width: 73mm;
+    height: 48mm;
+    padding: 1.2mm 2.2mm 1mm 2.2mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transform: rotate(90deg);
+    transform-origin: center center;
+    flex-shrink: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.prod-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1mm;
+}
+
+.prod-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-start;
+    text-align: left;
+    font-size: 12.6pt;
+    line-height: 1.34;
+    color: #000000;
+}
+
+.prod-lbl {
+    font-weight: 400;
+    color: #000000;
+    flex-shrink: 0;
+    margin-right: 1.8mm;
+}
+
+.prod-val {
+    font-size: 12.5pt;
+    font-weight: 700;
+    color: #000000;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.prod-barcode {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 0.4mm;
+}
+
+.prod-barcode svg {
+    height: 7.8mm;
+    width: auto;
+    max-width: 66mm;
+    display: block;
+}
+
+.prod-ean {
+    margin-top: 0.5mm;
+    font-family: "Courier New", monospace;
+    font-size: 8.8pt;
+    font-weight: 600;
+    letter-spacing: 1px;
+    line-height: 1;
+    white-space: nowrap;
+    color: #000000;
+}
+
+/* SZABLON POSZETKI */
+.label.template-pocket {
+    border: 1px dashed #64748b;
+    padding: 3mm 2.5mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+}
+
+.simple-brand {
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.simple-name {
+    font-size: 8.5pt;
+    line-height: 1.2;
+}
+
+.simple-barcode svg {
+    height: 10mm;
+    width: auto;
+    max-width: 44mm;
+    display: block;
+}
+
+.simple-ean {
+    font-size: 8.5pt;
+    margin-top: 1mm;
+}
+
+.simple-meta {
+    font-size: 9.5pt;
+    line-height: 1.35;
+}
+
+.simple-index {
+    font-size: 9.5pt;
+    font-weight: 700;
+    word-break: break-all;
+}
+
+.preview-footer {
+    width: 100%;
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.dim-note {
+    font-size: 12px;
+    color: var(--ink-muted);
+}
+
+@page {
+    size: 50mm 75mm;
+    margin: 0;
+}
+
+@media print {
+    html, body {
+        width: 50mm !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: visible !important;
+    }
+    main, .workspace-grid, .left-stack {
+        display: block !important;
+        width: 50mm !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .no-print {
+        display: none !important;
+    }
+    #previewPanel, .preview-stage {
+        display: block !important;
+        width: 50mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+    }
+    #printArea {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    .label {
+        width: 50mm !important;
+        height: 73mm !important;
+        margin: 0 !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+    .label + .label {
+        break-before: page !important;
+        page-break-before: always !important;
+    }
+}
+</style>
+</head>
+
+<body>
+<main>
+    <header class="brand-header no-print">
+        <div>
+            <div class="brand-kicker">Pako Lorente • System Etykiet</div>
+            <h1 class="brand-title">Drukowanie etykiet produktowych</h1>
+            <p class="brand-subtitle">Szybki odczyt kodów EAN, pamięć bazy Excel i wybór szablonów druku</p>
+        </div>
+        <div class="brand-meta">
+            <span class="badge-printer">GoDEX GE300 • 50 × 75 mm</span>
+            <span class="author-tag">Realizacja: <strong>Artur Bandos</strong></span>
+        </div>
+    </header>
+
+    <nav class="page-nav no-print" aria-label="Wybór strony aplikacji">
+        <button type="button" class="page-tab is-active" data-page="stickers" id="tabStickers">
+            <span>Drukowanie naklejek</span>
+            <span class="tab-pill">Strona główna</span>
+        </button>
+        <button type="button" class="page-tab" data-page="text" id="tabText">
+            <span>Druk tekstowy</span>
+            <span class="tab-pill">Kod + tekst • 90°</span>
+        </button>
+    </nav>
+
+    <div class="workspace-grid">
+        <div class="left-stack">
+            <!-- STRONA 1: PODSTAWOWA (DRUKOWANIE NAKLEJEK Z BAZY) -->
+            <div id="pageStickers" class="left-stack">
+                <section class="panel no-print">
+                    <div class="panel-header">
+                        <h3><span class="step-num">1</span> Baza produktów</h3>
+                    </div>
+                    <div class="db-controls">
+                        <input type="file" id="excel" accept=".xlsx,.xls">
+                        <button class="secondary" id="clearDb">Wyczyść bazę</button>
+                    </div>
+                    <div id="dbStatus">Sprawdzanie zapisanej bazy...</div>
+                </section>
+
+                <section class="panel no-print">
+                    <div class="panel-header">
+                        <h3><span class="step-num">2</span> Szablon, skanowanie i tryb pracy</h3>
+                    </div>
+
+                    <div class="controls-row">
+                        <div class="field-group">
+                            <label for="template">Szablon etykiety:</label>
+                            <select id="template">
+                                <option value="fr3">FR3 (50 × 75 mm)</option>
+                                <option value="belts">Paski (3 naklejki na etykiecie)</option>
+                                <option value="pocket">Poszetki</option>
+                                <option value="product">Produkt (obrót 90°)</option>
+                            </select>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="mode">Tryb drukowania:</label>
+                            <select id="mode">
+                                <option value="single">Pojedynczy – drukuj od razu po skanie</option>
+                                <option value="batch">Seryjny – zbieraj produkty na listę</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <label class="scan-label" for="scan">Kod kreskowy EAN</label>
+                    <input id="scan" placeholder="Zeskanuj kod kreskowy..." autocomplete="off">
+                    <div id="status" class="status-box is-warn">Oczekiwanie na bazę Excel.</div>
+                </section>
+
+                <section class="panel hidden no-print" id="batchPanel">
+                    <div class="panel-header">
+                        <h3><span class="step-num">3</span> Lista do wydruku seryjnego</h3>
+                        <span class="batch-summary" id="batchSummary">Wybrano: 0 z 0 • Razem: 0 szt.</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th class="col-check" title="Zaznacz lub odznacz wszystkie">
+                                        <input type="checkbox" id="selectAllBatch" checked>
+                                    </th>
+                                    <th>EAN</th>
+                                    <th>Indeks</th>
+                                    <th>Rozmiar</th>
+                                    <th>Ilość</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="batchRows"></tbody>
+                        </table>
+                    </div>
+
+                    <div class="batch-actions">
+                        <button class="gold" id="printBatch">Drukuj zaznaczone</button>
+                        <button class="secondary" id="clearBatch">Wyczyść listę</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- STRONA 2: DRUK TEKSTOWY -->
+            <div id="pageText" class="left-stack hidden">
+                <section class="panel no-print">
+                    <div class="panel-header">
+                        <h3><span class="step-num">T</span> Etykieta tekstowa z kodem kreskowym (obrót 90°)</h3>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="customTextInput">Pojedynczy tekst etykiety (np. artur-www):</label>
+                        <input
+                            type="text"
+                            id="customTextInput"
+                            value="artur-www"
+                            placeholder="Wpisz tekst, np. artur-www..."
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <div class="range-box">
+                        <label class="range-toggle" for="rangeEnabled">
+                            <input type="checkbox" id="rangeEnabled">
+                            <span>Drukuj zakres numerów (np. od BOX 1 do BOX 100)</span>
+                        </label>
+
+                        <div class="range-fields hidden" id="rangeFields">
+                            <div class="field-group">
+                                <label for="rangePrefix">Prefiks:</label>
+                                <input type="text" id="rangePrefix" value="BOX " placeholder="np. BOX ">
+                            </div>
+                            <div class="field-group">
+                                <label for="rangeFrom">Od:</label>
+                                <input type="number" id="rangeFrom" value="1" min="0">
+                            </div>
+                            <div class="field-group">
+                                <label for="rangeTo">Do:</label>
+                                <input type="number" id="rangeTo" value="100" min="0">
+                            </div>
+                            <div class="field-group">
+                                <label for="rangePad">Zera wiodące:</label>
+                                <input type="number" id="rangePad" value="0" min="0" max="8">
+                            </div>
+                        </div>
+
+                        <div class="range-preview-info" id="rangeSummary">
+                            Zakres wyłączony – drukowany będzie wpisany tekst.
+                        </div>
+                    </div>
+
+                    <div class="text-mode-actions">
+                        <div class="field-group">
+                            <label for="customTextCopies">Liczba kopii:</label>
+                            <input type="number" id="customTextCopies" min="1" max="500" value="1">
+                        </div>
+                        <button type="button" class="gold" id="printCustomTextBtn">Drukuj etykietę tekstową</button>
+                    </div>
+
+                    <div id="textModeStatus" class="status-box is-ready">
+                        Podgląd na żywo.
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <section class="panel preview-panel" id="previewPanel">
+            <div class="panel-header no-print">
+                <h3><span class="step-num">★</span> Podgląd etykiety</h3>
+                <span class="dim-note" id="templateDimNote">FR3 • 50 × 75 mm</span>
+            </div>
+
+            <div class="preview-stage">
+                <div id="printArea"></div>
+            </div>
+
+            <div class="preview-footer no-print">
+                <span class="dim-note">Skala 100%, marginesy: Brak</span>
+                <button class="gold" id="printOne">Drukuj podgląd</button>
+            </div>
+        </section>
+    </div>
+</main>
+
+<script>
+const SAMPLE_PRODUCT = {
+    ean: "5904205280432",
+    barcode: "5904205280432",
+    mainIndex: "P26SN-1X-067-B-S",
+    detailIndex: "0000L",
+    index: "P26SN-1X-067-B-S",
+    size: "0000L",
+    fit: "SLIM",
+    name: "koszula dł. rękaw",
+    pln: "99,99",
+    eur: "26,99"
+};
+
+let activePage = "stickers";
+let products = new Map();
+let batch = new Map();
+let currentProduct = { ...SAMPLE_PRODUCT };
+let customLabelText = "artur-www";
+
+const $ = id => document.getElementById(id);
+
+function escapeHtml(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function getSelectedTemplate() {
+    return $("template").value;
+}
+
+function updateTemplateNote() {
+    if (activePage === "text") {
+        $("templateDimNote").textContent = "Tekstowa • 90° • 2× napis";
+        return;
+    }
+    const tpl = getSelectedTemplate();
+    const mapNote = {
+        fr3: "FR3 • 50 × 75 mm",
+        belts: "Paski • 3× na etykiecie",
+        pocket: "Poszetki • 50 × 75 mm",
+        product: "Produkt • 90° w prawo"
+    };
+    $("templateDimNote").textContent = mapNote[tpl] || "50 × 75 mm";
+}
+
+function setStatus(text, state = "") {
+    const el = $("status");
+    el.textContent = text;
+    el.className = "status-box" + (state ? ` ${state}` : "");
+}
+
+function setTextModeStatus(text, state = "is-ready") {
+    const el = $("textModeStatus");
+    el.textContent = text;
+    el.className = "status-box" + (state ? ` ${state}` : "");
+}
+
+function getRangeItems() {
+    const enabled = $("rangeEnabled").checked;
+    if (!enabled) return null;
+
+    const prefix = String($("rangePrefix").value ?? "");
+    const fromVal = Number($("rangeFrom").value);
+    const toVal = Number($("rangeTo").value);
+    const padVal = Math.max(0, Math.min(8, Number($("rangePad").value) || 0));
+
+    if (!Number.isFinite(fromVal) || !Number.isFinite(toVal)) {
+        return { error: "Wpisz poprawne wartości liczbowe w polach Od i Do." };
+    }
+
+    const start = Math.trunc(fromVal);
+    const end = Math.trunc(toVal);
+    const step = start <= end ? 1 : -1;
+    const count = Math.abs(end - start) + 1;
+
+    if (count > 2000) {
+        return { error: `Zakres jest zbyt duży (${count} pozycji). Maksymalnie 2000 etykiet naraz.` };
+    }
+
+    const list = [];
+    for (let i = 0; i < count; i++) {
+        const num = start + i * step;
+        const numStr = padVal > 0 ? String(Math.abs(num)).padStart(padVal, "0") : String(num);
+        const finalNumStr = padVal > 0 && num < 0 ? `-${numStr}` : numStr;
+        list.push(`${prefix}${finalNumStr}`);
+    }
+
+    return { items: list };
+}
+
+function updateRangeUI() {
+    const enabled = $("rangeEnabled").checked;
+    $("rangeFields").classList.toggle("hidden", !enabled);
+    $("customTextInput").disabled = enabled;
+
+    if (!enabled) {
+        $("rangeSummary").textContent = "Zakres wyłączony – drukowany będzie wpisany tekst.";
+        return;
+    }
+
+    const res = getRangeItems();
+    if (res.error) {
+        $("rangeSummary").textContent = res.error;
+        return;
+    }
+
+    const first = res.items[0];
+    const last = res.items[res.items.length - 1];
+    const copies = Math.max(1, Number($("customTextCopies").value) || 1);
+    const totalLabels = res.items.length * copies;
+    $("rangeSummary").textContent =
+        `Od "${first}" do "${last}" (${res.items.length} kodów × ${copies} kopii = ${totalLabels} etykiet).`;
+}
+
+function switchPage(pageName) {
+    activePage = pageName;
+    const isText = pageName === "text";
+
+    $("tabStickers").classList.toggle("is-active", !isText);
+    $("tabText").classList.toggle("is-active", isText);
+
+    $("pageStickers").classList.toggle("hidden", isText);
+    $("pageText").classList.toggle("hidden", !isText);
+
+    updateTemplateNote();
+    renderActivePreview();
+
+    if (isText) {
+        updateRangeUI();
+        $("customTextInput").focus();
+    } else {
+        $("scan").focus();
+    }
+}
+
+document.querySelectorAll(".page-tab").forEach(btn => {
+    btn.addEventListener("click", () => {
+        switchPage(btn.dataset.page);
+    });
+});
+
+const DB_NAME = "GoDEX_Labels_DB";
+const STORE_NAME = "products_store";
+
+function openDB() {
+    return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+            req.result.createObjectStore(STORE_NAME);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+    });
+}
+
+async function saveDatabaseToCache(entriesArray, metaInfo) {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        const store = tx.objectStore(STORE_NAME);
+        store.put(entriesArray, "items");
+        store.put(metaInfo, "meta");
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+    });
+}
+
+async function loadDatabaseFromCache() {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const store = tx.objectStore(STORE_NAME);
+        const itemsReq = store.get("items");
+        const metaReq = store.get("meta");
+        tx.oncomplete = () => resolve({
+            items: itemsReq.result || null,
+            meta: metaReq.result || null
+        });
+        tx.onerror = () => reject(tx.error);
+    });
+}
+
+async function clearDatabaseCache() {
+    const db = await openDB();
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+    });
+}
+
+(async function initSavedDatabase() {
+    try {
+        const cached = await loadDatabaseFromCache();
+        if (cached.items && cached.items.length > 0) {
+            products = new Map(cached.items);
+            const info = cached.meta
+                ? `${cached.meta.fileName} (zapisano: ${cached.meta.date})`
+                : "pamięci przeglądarki";
+            $("dbStatus").textContent =
+                `Wczytano automatycznie ${products.size} produktów z pliku ${info}`;
+            setStatus("Gotowe do skanowania.", "is-ready");
+            if (activePage === "stickers") $("scan").focus();
+        } else {
+            $("dbStatus").textContent = "Brak zapisanej bazy. Wybierz plik Excel.";
+        }
+    } catch (e) {
+        console.error(e);
+        $("dbStatus").textContent = "Nie wczytano bazy.";
+    }
+})();
+
+function clean(value) {
+    return String(value ?? "").replace(/\u00a0/g, " ").trim();
+}
+
+function normalizeEAN(value) {
+    return clean(value).replace(/\s+/g, "");
+}
+
+function getCell(row, names, fallbackContains = null) {
+    const keys = Object.keys(row);
+    for (const name of names) {
+        const target = name.trim().toLowerCase();
+        const key = keys.find(k => k.replace(/\u00a0/g, " ").trim().toLowerCase() === target);
+        if (key && clean(row[key]) !== "") {
+            return row[key];
+        }
+    }
+    if (fallbackContains) {
+        const key = keys.find(k => k.replace(/\u00a0/g, " ").trim().toLowerCase().includes(fallbackContains));
+        if (key && clean(row[key]) !== "") {
+            return row[key];
+        }
+    }
+    return "";
+}
+
+function getColFValue(matrixRow) {
+    if (!Array.isArray(matrixRow)) return "";
+    return clean(matrixRow[5]);
+}
+
+function formatPrice(value, zeroAsSingleDigit = false) {
+    const rawStr = clean(value);
+    if (!rawStr) return zeroAsSingleDigit ? "0" : "0,00";
+
+    let numericCandidate = rawStr.replace(/[^\d,.-]/g, "");
+    if (numericCandidate.includes(",") && numericCandidate.includes(".")) {
+        numericCandidate = numericCandidate.replace(/\./g, "").replace(",", ".");
+    } else {
+        numericCandidate = numericCandidate.replace(",", ".");
+    }
+
+    const n = Number(numericCandidate);
+    if (!Number.isFinite(n)) return rawStr;
+    if (n === 0 && zeroAsSingleDigit) return "0";
+    return n.toFixed(2).replace(".", ",");
+}
+
+function buildBarcodeSvg(codeValue, heightPx, widthPx) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const safeCode = String(codeValue || "").trim() || " ";
+    try {
+        JsBarcode(svg, safeCode, {
+            format: "CODE128",
+            displayValue: false,
+            height: heightPx,
+            width: widthPx,
+            margin: 0
+        });
+    } catch (e) {
+        JsBarcode(svg, "ARTUR-WWW", {
+            format: "CODE128",
+            displayValue: false,
+            height: heightPx,
+            width: widthPx,
+            margin: 0
+        });
+    }
+    return svg;
+}
+
+function createTextLabel(textValue) {
+    const label = document.createElement("div");
+    label.className = "label template-text";
+
+    const cleanText = String(textValue ?? "").trim();
+    const displayText = cleanText || "artur-www";
+    const svg = buildBarcodeSvg(displayText, 40, 1.4);
+
+    label.innerHTML = `
+        <div class="text-rot-90">
+            <div class="text-label-barcode">
+                <div class="text-svg-slot"></div>
+            </div>
+            <div class="text-label-caption">${escapeHtml(displayText)}</div>
+        </div>
+    `;
+
+    label.querySelector(".text-svg-slot").appendChild(svg);
+    return label;
+}
+
+function createFr3Label(product) {
+    const label = document.createElement("div");
+    label.className = "label template-fr3";
+    const barcodeSvg = buildBarcodeSvg(product.ean, 45, 1.5);
+
+    label.innerHTML = `
+        <div class="label-top">
+            <div class="barcode-col">
+                <div class="barcode-rotated">
+                    <div class="svg-slot"></div>
+                    <div class="barcode-text">${escapeHtml(product.ean)}</div>
+                </div>
+            </div>
+            <div class="info-col">
+                <div class="caption">rozmiar/size</div>
+                <div class="size-val">${escapeHtml(product.size)}</div>
+                <div class="caption">cena/price</div>
+                <div class="price-block">
+                    <div class="price-row">
+                        <span class="currency">PLN</span>
+                        <span class="amount">${escapeHtml(product.pln)}</span>
+                    </div>
+                    <div class="price-row">
+                        <span class="currency">EUR</span>
+                        <span class="amount">${escapeHtml(product.eur)}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="label-bottom">${escapeHtml(product.index)}</div>
+    `;
+
+    label.querySelector(".svg-slot").appendChild(barcodeSvg);
+    return label;
+}
+
+function createBeltsLabel(product) {
+    const label = document.createElement("div");
+    label.className = "label template-belts";
+    const digitalEan = normalizeEAN(product.ean);
+
+    for (let i = 0; i < 3; i++) {
+        const sticker = document.createElement("div");
+        sticker.className = "belt-sticker";
+        const svg = buildBarcodeSvg(digitalEan, 28, 1.25);
+
+        sticker.innerHTML = `
+            <div class="belt-brand">PAKO LORENTE</div>
+            <div class="belt-barcode-wrap">
+                <div class="belt-svg-slot"></div>
+                <div class="belt-code-sub">${escapeHtml(digitalEan)}</div>
+            </div>
+            <div class="belt-index">${escapeHtml(product.index || digitalEan)}</div>
+            <div class="belt-prices">
+                <span>Cena ${escapeHtml(product.pln)} PLN</span>
+                <span>${escapeHtml(product.eur)} EUR</span>
+            </div>
+        `;
+
+        sticker.querySelector(".belt-svg-slot").appendChild(svg);
+        label.appendChild(sticker);
+
+        if (i < 2) {
+            const hr = document.createElement("hr");
+            hr.className = "belt-divider";
+            label.appendChild(hr);
+        }
+    }
+
+    return label;
+}
+
+function createProductLabel(product) {
+    const label = document.createElement("div");
+    label.className = "label template-product";
+
+    const codeText = normalizeEAN(product.barcode || product.ean);
+    const mainIndexText = product.mainIndex || product.index || "";
+    const detailIndexText = product.detailIndex || product.size || "";
+    const fitText = clean(product.fit);
+    const nameText = product.name || "";
+
+    const svg = buildBarcodeSvg(codeText, 27, 1.35);
+
+    label.innerHTML = `
+        <div class="product-rot-90">
+            <div class="prod-rows">
+                <div class="prod-row"><span class="prod-lbl">KOD:</span><span class="prod-val">${escapeHtml(mainIndexText)}</span></div>
+                <div class="prod-row"><span class="prod-lbl">NAZWA:</span><span class="prod-val">${escapeHtml(nameText)}</span></div>
+                <div class="prod-row"><span class="prod-lbl">SYLWETKA:</span><span class="prod-val">${escapeHtml(fitText)}</span></div>
+                <div class="prod-row"><span class="prod-lbl">ROZMIAR:</span><span class="prod-val">${escapeHtml(detailIndexText)}</span></div>
+            </div>
+            <div class="prod-barcode">
+                <div class="prod-svg-slot"></div>
+                <div class="prod-ean">${escapeHtml(codeText)}</div>
+            </div>
+        </div>
+    `;
+
+    label.querySelector(".prod-svg-slot").appendChild(svg);
+    return label;
+}
+
+function createPocketLabel(product) {
+    const label = document.createElement("div");
+    label.className = "label template-pocket";
+    const svg = buildBarcodeSvg(product.ean, 38, 1.4);
+
+    label.innerHTML = `
+        <div class="simple-brand">POSZETKA</div>
+        <div class="simple-name">${escapeHtml(product.name || "")}</div>
+        <div class="simple-barcode">
+            <div class="simple-svg-slot"></div>
+            <div class="simple-ean">${escapeHtml(product.ean)}</div>
+        </div>
+        <div class="simple-index">${escapeHtml(product.index)}</div>
+        <div class="simple-meta">
+            ${product.size ? `Rozmiar: <strong>${escapeHtml(product.size)}</strong><br>` : ""}
+            PLN: <strong>${escapeHtml(product.pln)}</strong> • EUR: <strong>${escapeHtml(product.eur)}</strong>
+        </div>
+    `;
+
+    label.querySelector(".simple-svg-slot").appendChild(svg);
+    return label;
+}
+
+function createLabelElement(product, templateName = getSelectedTemplate()) {
+    if (templateName === "belts") return createBeltsLabel(product);
+    if (templateName === "product") return createProductLabel(product);
+    if (templateName === "pocket") return createPocketLabel(product);
+    return createFr3Label(product);
+}
+
+function renderActivePreview() {
+    if (activePage === "text") {
+        const rangeRes = getRangeItems();
+        if (rangeRes && !rangeRes.error && rangeRes.items.length > 0) {
+            showTextPreview(rangeRes.items[0]);
+        } else {
+            showTextPreview(customLabelText);
+        }
+    } else {
+        showPreview(currentProduct);
+    }
+}
+
+function showTextPreview(textValue) {
+    const area = $("printArea");
+    area.innerHTML = "";
+    area.appendChild(createTextLabel(textValue));
+}
+
+function showPreview(product) {
+    const area = $("printArea");
+    area.innerHTML = "";
+    area.appendChild(createLabelElement(product, getSelectedTemplate()));
+}
+
+updateTemplateNote();
+renderActivePreview();
+updateBatchSummary();
+
+window.addEventListener("afterprint", () => {
+    renderActivePreview();
+    setTimeout(() => {
+        if (activePage === "text") {
+            $("customTextInput").focus();
+        } else {
+            $("scan").focus();
+        }
+    }, 50);
+});
+
+$("customTextInput").addEventListener("input", event => {
+    customLabelText = event.target.value;
+    if (activePage === "text" && !$("rangeEnabled").checked) {
+        showTextPreview(customLabelText);
+        const trimmed = customLabelText.trim();
+        if (trimmed) {
+            setTextModeStatus(`Gotowa etykieta z kodem i dużym tekstem (90°): "${trimmed}"`, "is-ready");
+        } else {
+            setTextModeStatus("Wpisz tekst w polu powyżej, aby wygenerować kod kreskowy.", "is-warn");
+        }
+    }
+});
+
+$("customTextInput").addEventListener("keydown", event => {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        $("printCustomTextBtn").click();
+    }
+});
+
+["rangeEnabled", "rangePrefix", "rangeFrom", "rangeTo", "rangePad", "customTextCopies"].forEach(id => {
+    $(id).addEventListener("input", () => {
+        updateRangeUI();
+        if (activePage === "text") {
+            renderActivePreview();
+        }
+    });
+    $(id).addEventListener("change", () => {
+        updateRangeUI();
+        if (activePage === "text") {
+            renderActivePreview();
+        }
+    });
+});
+
+function printCustomTextLabels(copiesCount) {
+    const safeCopies = Math.max(1, Number(copiesCount) || 1);
+    const rangeRes = getRangeItems();
+
+    if (rangeRes) {
+        if (rangeRes.error) {
+            setTextModeStatus(rangeRes.error, "is-error");
+            return;
+        }
+        const totalLabels = rangeRes.items.length * safeCopies;
+        if (totalLabels > 2000) {
+            setTextModeStatus(`Łączna liczba etykiet (${totalLabels}) przekracza limit 2000 naraz.`, "is-error");
+            return;
+        }
+
+        const area = $("printArea");
+        area.innerHTML = "";
+        for (const itemText of rangeRes.items) {
+            for (let c = 0; c < safeCopies; c++) {
+                area.appendChild(createTextLabel(itemText));
+            }
+        }
+
+        const first = rangeRes.items[0];
+        const last = rangeRes.items[rangeRes.items.length - 1];
+        setTextModeStatus(`Drukowanie zakresu "${first}" – "${last}" (${totalLabels} szt.)...`, "is-ready");
+
+        setTimeout(() => {
+            window.print();
+            renderActivePreview();
+            setTextModeStatus(`Wydrukowano zakres "${first}" – "${last}" (${totalLabels} szt.).`, "is-ready");
+        }, 120);
+        return;
+    }
+
+    const trimmed = customLabelText.trim();
+    if (!trimmed) {
+        setTextModeStatus("Najpierw wpisz tekst (np. artur-www), aby wydrukować etykietę.", "is-error");
+        $("customTextInput").focus();
+        return;
+    }
+
+    const area = $("printArea");
+    area.innerHTML = "";
+
+    for (let i = 0; i < safeCopies; i++) {
+        area.appendChild(createTextLabel(trimmed));
+    }
+
+    setTextModeStatus(`Drukowanie ${safeCopies} szt. etykiety: "${trimmed}"...`, "is-ready");
+
+    setTimeout(() => {
+        window.print();
+        showTextPreview(trimmed);
+        setTextModeStatus(`Wydrukowano ${safeCopies} szt.: "${trimmed}".`, "is-ready");
+        $("customTextInput").focus();
+    }, 120);
+}
+
+$("printCustomTextBtn").addEventListener("click", () => {
+    const copies = Math.max(1, Number($("customTextCopies").value) || 1);
+    $("customTextCopies").value = copies;
+    printCustomTextLabels(copies);
+});
+
+$("template").addEventListener("change", () => {
+    updateTemplateNote();
+    showPreview(currentProduct);
+    $("scan").focus();
+});
+
+$("excel").addEventListener("change", async event => {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    try {
+        $("dbStatus").textContent = "Wczytywanie i zapisywanie bazy...";
+        const data = await file.arrayBuffer();
+        const workbook = XLSX.read(data, {type: "array", raw: false});
+        const sheet = workbook.Sheets[workbook.SheetNames[0]];
+        const rows = XLSX.utils.sheet_to_json(sheet, {defval: ""});
+        const matrix = XLSX.utils.sheet_to_json(sheet, {header: 1, defval: ""});
+
+        const nextProducts = new Map();
+
+        for (let i = 0; i < rows.length; i++) {
+            const row = rows[i];
+            const matrixRow = matrix[i + 1] || [];
+
+            const barcodeVal = normalizeEAN(getCell(row, ["Kod kreskowy", "EAN", "Kod EAN", "Kod"], "kresk"));
+            const ean = normalizeEAN(getCell(row, ["EAN", "Kod kreskowy", "Kod EAN", "Kod"], "ean")) || barcodeVal;
+            if (!ean && !barcodeVal) continue;
+
+            const mainIndex = clean(getCell(row, ["Indeks glowny", "Indeks główny", "Indeks", "Index", "Model"], "glown"))
+                || clean(getCell(row, ["Indeks", "Index", "Model"], "indeks"));
+            const detailIndex = clean(getCell(row, ["Indeks szczegolowy", "Indeks szczegółowy", "Rozmiar", "Size"], "szczeg"))
+                || clean(getCell(row, ["Rozmiar", "Size"], "rozmiar"));
+            const fit = clean(getCell(row, ["Sylwetka", "Sylwetka / Fit", "Cecha9", "Cecha 9", "Krój", "Fit"], "sylwet"))
+                || clean(getCell(row, ["Cecha9", "Cecha 9", "Krój", "Fit"], "cecha9"))
+                || getColFValue(matrixRow);
+
+            nextProducts.set(ean || barcodeVal, {
+                ean: ean || barcodeVal,
+                barcode: barcodeVal || ean,
+                mainIndex,
+                detailIndex,
+                index: mainIndex,
+                size: detailIndex,
+                fit,
+                pln: formatPrice(getCell(row, ["Cena PLN", "PLN", "Cena"], "pln"), false),
+                eur: formatPrice(getCell(row, ["Cena EUR", "EUR", "Cena Euro", "Euro"], "eur"), true),
+                name: clean(getCell(row, ["Nazwa", "Name"], "nazwa"))
+            });
+        }
+
+        products = nextProducts;
+
+        const now = new Date().toLocaleString("pl-PL");
+        try {
+            await saveDatabaseToCache([...products.entries()], {
+                fileName: file.name,
+                date: now
+            });
+        } catch (cacheErr) {
+            console.warn("Nie udało się zapisać do cache:", cacheErr);
+        }
+
+        $("dbStatus").textContent =
+            `Wczytano ${products.size} produktów z ${file.name} (${now})`;
+        setStatus("Gotowe do skanowania.", "is-ready");
+        $("scan").focus();
+    } catch (error) {
+        $("dbStatus").textContent = `Błąd odczytu pliku Excel: ${error && error.message ? error.message : "nieznany błąd"}`;
+        setStatus("Nie udało się wczytać pliku Excel.", "is-error");
+        console.error(error);
+    }
+});
+
+$("clearDb").addEventListener("click", async () => {
+    await clearDatabaseCache();
+    products.clear();
+    $("excel").value = "";
+    $("dbStatus").textContent = "Wyczyszczono zapisaną bazę. Wybierz nowy plik Excel.";
+    setStatus("Oczekiwanie na bazę Excel.", "is-warn");
+});
+
+$("mode").addEventListener("change", () => {
+    const isBatch = $("mode").value === "batch";
+    $("batchPanel").classList.toggle("hidden", !isBatch);
+    $("scan").focus();
+});
+
+$("scan").addEventListener("keydown", event => {
+    if (event.key !== "Enter") return;
+    event.preventDefault();
+
+    const ean = normalizeEAN($("scan").value);
+    $("scan").value = "";
+    if (!ean) return;
+
+    const product = products.get(ean);
+    if (!product) {
+        setStatus(`Nie znaleziono EAN: ${ean}`, "is-error");
+        $("scan").focus();
+        return;
+    }
+
+    currentProduct = product;
+    showPreview(product);
+
+    if ($("mode").value === "single") {
+        setStatus(`Drukowanie etykiety dla EAN: ${ean}...`, "is-ready");
+        setTimeout(() => {
+            window.print();
+            setStatus(`Wydrukowano: ${ean}. Gotowe do kolejnego skanu.`, "is-ready");
+            $("scan").focus();
+        }, 150);
+    } else {
+        addToBatch(product);
+        setStatus(`Dodano ${ean}. Pozycji na liście: ${batch.size}`, "is-ready");
+        $("scan").focus();
+    }
+});
+
+function addToBatch(product) {
+    if (batch.has(product.ean)) {
+        const item = batch.get(product.ean);
+        item.qty++;
+        item.selected = true;
+    } else {
+        batch.set(product.ean, {...product, qty: 1, selected: true});
+    }
+    renderBatch();
+}
+
+function updateBatchSummary() {
+    const items = [...batch.values()];
+    const totalCount = items.length;
+    const selectedItems = items.filter(item => item.selected !== false);
+    const selectedCount = selectedItems.length;
+    const totalLabelsToPrint = selectedItems.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
+
+    $("batchSummary").textContent =
+        `Wybrano: ${selectedCount} z ${totalCount} • Razem: ${totalLabelsToPrint} szt.`;
+
+    const selectAllEl = $("selectAllBatch");
+    if (totalCount === 0) {
+        selectAllEl.checked = false;
+        selectAllEl.indeterminate = false;
+    } else if (selectedCount === totalCount) {
+        selectAllEl.checked = true;
+        selectAllEl.indeterminate = false;
+    } else if (selectedCount === 0) {
+        selectAllEl.checked = false;
+        selectAllEl.indeterminate = false;
+    } else {
+        selectAllEl.checked = false;
+        selectAllEl.indeterminate = true;
+    }
+
+    $("printBatch").disabled = totalLabelsToPrint === 0;
+}
+
+$("selectAllBatch").addEventListener("change", event => {
+    const checked = event.target.checked;
+    for (const item of batch.values()) {
+        item.selected = checked;
+    }
+    renderBatch();
+});
+
+function renderBatch() {
+    const tbody = $("batchRows");
+    tbody.innerHTML = "";
+
+    for (const product of batch.values()) {
+        const isChecked = product.selected !== false;
+        const tr = document.createElement("tr");
+        tr.classList.toggle("is-unchecked", !isChecked);
+
+        tr.innerHTML = `
+            <td class="col-check"><input type="checkbox" class="row-check" ${isChecked ? "checked" : ""}></td>
+            <td>${escapeHtml(product.ean)}</td>
+            <td>${escapeHtml(product.index)}</td>
+            <td>${escapeHtml(product.size)}</td>
+            <td><input type="number" min="1" value="${product.qty}"></td>
+            <td><button class="danger">Usuń</button></td>
+        `;
+
+        const checkbox = tr.querySelector(".row-check");
+        const qtyInput = tr.querySelector('input[type="number"]');
+        const deleteBtn = tr.querySelector("button.danger");
+
+        const toggleSelection = nextChecked => {
+            product.selected = nextChecked;
+            checkbox.checked = nextChecked;
+            tr.classList.toggle("is-unchecked", !nextChecked);
+            updateBatchSummary();
+        };
+
+        checkbox.addEventListener("change", e => {
+            e.stopPropagation();
+            toggleSelection(e.target.checked);
+        });
+
+        tr.addEventListener("click", e => {
+            if (
+                e.target === checkbox ||
+                e.target === qtyInput ||
+                deleteBtn.contains(e.target)
+            ) {
+                return;
+            }
+            toggleSelection(!product.selected);
+        });
+
+        qtyInput.addEventListener("change", e => {
+            product.qty = Math.max(1, Number(e.target.value) || 1);
+            e.target.value = product.qty;
+            updateBatchSummary();
+        });
+
+        deleteBtn.addEventListener("click", e => {
+            e.stopPropagation();
+            batch.delete(product.ean);
+            renderBatch();
+        });
+
+        tbody.appendChild(tr);
+    }
+
+    updateBatchSummary();
+}
+
+$("clearBatch").addEventListener("click", () => {
+    batch.clear();
+    renderBatch();
+    setStatus("Wyczyszczono listę seryjną.", "is-ready");
+    $("scan").focus();
+});
+
+$("printBatch").addEventListener("click", () => {
+    const productsToPrint = [...batch.values()].filter(product => product.selected !== false);
+    if (!productsToPrint.length) {
+        setStatus("Zaznacz przynajmniej jedną etykietę do druku.", "is-warn");
+        return;
+    }
+
+    const area = $("printArea");
+    area.innerHTML = "";
+
+    const tpl = getSelectedTemplate();
+    for (const product of productsToPrint) {
+        const copies = Math.max(1, Number(product.qty) || 1);
+        for (let i = 0; i < copies; i++) {
+            area.appendChild(createLabelElement(product, tpl));
+        }
+    }
+
+    setTimeout(() => {
+        window.print();
+        showPreview(currentProduct);
+        $("scan").focus();
+    }, 150);
+});
+
+$("printOne").addEventListener("click", () => {
+    if (activePage === "text") {
+        const copies = Math.max(1, Number($("customTextCopies").value) || 1);
+        printCustomTextLabels(copies);
+        return;
+    }
+    if (currentProduct) showPreview(currentProduct);
+    setTimeout(() => {
+        window.print();
+        $("scan").focus();
+    }, 100);
+});
+</script>
+</body>
+</html>
